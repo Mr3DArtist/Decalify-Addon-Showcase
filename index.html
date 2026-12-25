@@ -136,47 +136,16 @@ section{scroll-margin-top:80px}
 .gallery-section{position:relative;padding:56px 0 8px;margin-top:32px}
 .gallery-section::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:2;width:min(1180px,92%);height:3px;border-radius:999px;background:radial-gradient(circle at 50% 50%,var(--color-accent) 0 4px,transparent 5px),linear-gradient(90deg,transparent,var(--color-tertiary) 22%,var(--color-accent) 50%,var(--color-tertiary) 78%,transparent);box-shadow:0 0 14px 1px var(--glow-tertiary);opacity:.5}
 .gallery-section .container{position:relative;z-index:1}
-.gallery-controls{display:flex;gap:.5rem;flex:none;justify-content:flex-end;margin-bottom:1rem}
-.g-arrow{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;cursor:pointer;background:var(--card-bg);border:1px solid var(--border-strong);color:var(--ink);transition:transform .2s ease,border-color .2s ease}
-.g-arrow:hover{transform:translateY(-2px);border-color:var(--color-tertiary)}
-.g-arrow:disabled{opacity:.35;cursor:default;transform:none}
-.g-arrow svg{width:18px;height:18px}
-.gallery-viewport{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-behavior:smooth}
-.gallery-viewport::-webkit-scrollbar{display:none}
-.gallery-track{--g-gap:.35rem;display:flex;gap:var(--g-gap);list-style:none;padding:2px 0 2px;justify-content:center}
-.g-card{flex:0 0 calc((100% - 3 * var(--g-gap)) / 4);scroll-snap-align:start;min-width:0}
-.g-thumb{display:block;text-decoration:none;color:inherit}
-.g-frame{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:1/1;border:1px solid var(--border-strong);background:var(--card-bg);box-shadow:0 14px 32px -20px color-mix(in srgb,var(--ink) 22%,transparent)}
-.g-ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink);transition:transform .55s cubic-bezier(.22,.61,.36,1)}
-.g-thumb:hover .g-ph{transform:scale(1.08)}
-.g-thumb:hover .g-ph-tag{transform:scale(1.2)}
-.g-ph img{width:100%;height:100%;object-fit:cover;display:block}
-.g-ph-tag{position:absolute;right:4px;bottom:3px;font-size:.55rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:.08rem .27rem;border-radius:9px;background:linear-gradient(140deg,#171717,#3f3f46) padding-box,conic-gradient(from var(--badge-angle),#737373,#d4d4d8,#fafafa,#d4d4d8,#737373) border-box;border:2px solid transparent;color:#fff;transform-origin:bottom right;transition:transform .55s cubic-bezier(.22,.61,.36,1);animation:badgeSpin 4s linear infinite}
-.g-frame{outline:1px solid rgba(255,255,255,.5);outline-offset:0;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease,outline-offset .7s cubic-bezier(.19,1,.22,1),outline-color .7s cubic-bezier(.19,1,.22,1)}
-.g-thumb:hover .g-frame{outline-color:rgba(255,255,255,0);outline-offset:15px}
-.gallery-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.4rem}
-.gallery-controls{display:flex;gap:.5rem;flex:none}
-.g-caption{display:none}
-.g-name{font-family:'Sora',sans-serif;font-weight:600;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.g-cta{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-tertiary);opacity:0;transform:translateX(-4px);transition:opacity .25s ease,transform .25s ease;white-space:nowrap}
-.g-thumb:hover .g-cta{opacity:1;transform:none}
-.gp-1{background:linear-gradient(140deg,#163a33,#0b1f1a)}
-.gp-2{background:linear-gradient(140deg,#3a3a16,#1a1a08)}
-.gp-3{background:linear-gradient(140deg,#143a42,#081c21)}
-.gp-4{background:linear-gradient(140deg,#243a16,#0f1c08)}
-.g-ph svg{width:34px;height:34px;opacity:.85}
-.gallery-dots{display:flex;justify-content:center;gap:.5rem;margin-top:.4rem}
-.g-dot{width:8px;height:8px;border-radius:999px;border:0;padding:0;cursor:pointer;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:width .3s ease,background .3s ease}
-.g-dot.active{width:26px;background:var(--color-tertiary)}
+.mr3dp{display:block;width:100%;height:300px;border:0;background:transparent;color-scheme:normal}
 /* ============ EXPANDING OUTLINE ON CARDS ============ */
-.quickfog-outer,.feature-card,.v30-hero,.img-frame,.video-frame,.g-frame{
+.quickfog-outer,.feature-card,.v30-hero,.img-frame,.video-frame{
   outline:1px solid rgba(255,255,255,.5);
   outline-offset:0;
   transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease,outline-offset .7s cubic-bezier(.19,1,.22,1),outline-color .7s cubic-bezier(.19,1,.22,1)
 }
-.quickfog-outer:hover,.feature-card:hover,.v30-hero:hover,.img-frame:hover,.video-frame:hover,.g-frame:hover{outline-color:rgba(255,255,255,0);outline-offset:15px}
-.faq-btn,.version-badge,.theme-toggle,.g-arrow{outline:1px solid rgba(255,255,255,.5);outline-offset:0;transition:transform .2s ease,border-color .2s ease,box-shadow .5s ease,outline-offset .7s cubic-bezier(.19,1,.22,1),outline-color .7s cubic-bezier(.19,1,.22,1)}
-.faq-btn:hover,.version-badge:hover,.theme-toggle:hover,.g-arrow:hover:not(:disabled){box-shadow:inset 0 0 20px color-mix(in srgb,var(--ink) 50%,transparent),0 0 20px color-mix(in srgb,var(--ink) 16%,transparent);outline-color:rgba(255,255,255,0);outline-offset:15px}
+.quickfog-outer:hover,.feature-card:hover,.v30-hero:hover,.img-frame:hover,.video-frame:hover{outline-color:rgba(255,255,255,0);outline-offset:15px}
+.faq-btn,.version-badge,.theme-toggle{outline:1px solid rgba(255,255,255,.5);outline-offset:0;transition:transform .2s ease,border-color .2s ease,box-shadow .5s ease,outline-offset .7s cubic-bezier(.19,1,.22,1),outline-color .7s cubic-bezier(.19,1,.22,1)}
+.faq-btn:hover,.version-badge:hover,.theme-toggle:hover{box-shadow:inset 0 0 20px color-mix(in srgb,var(--ink) 50%,transparent),0 0 20px color-mix(in srgb,var(--ink) 16%,transparent);outline-color:rgba(255,255,255,0);outline-offset:15px}
 /* ============ MOUSE GLOW ============ */
 .mouse-glow{position:fixed;top:0;left:0;z-index:-1;pointer-events:none;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,var(--glow-tertiary),transparent 62%),radial-gradient(circle,var(--glow-accent),transparent 45%);opacity:.5;transition:opacity .3s ease;will-change:transform}
 @media (prefers-reduced-motion:reduce){.mouse-glow{display:none}}
@@ -184,9 +153,9 @@ section{scroll-margin-top:80px}
 body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
 /* ============ LIGHT THEME ============ */
 html:not(.dark) .feature-card,html:not(.dark) .quickfog-outer,html:not(.dark) .img-frame,html:not(.dark) .video-frame,html:not(.dark) .v30-hero{border-color:rgba(0,0,0,.35)}
-html:not(.dark) .quickfog-outer,html:not(.dark) .feature-card,html:not(.dark) .img-frame,html:not(.dark) .video-frame,html:not(.dark) .v30-hero,html:not(.dark) .g-frame{outline-color:rgba(0,0,0,.35)}
-html:not(.dark) .btn,html:not(.dark) .btn-primary,html:not(.dark) .btn-ghost,html:not(.dark) .faq-btn,html:not(.dark) .version-badge,html:not(.dark) .theme-toggle,html:not(.dark) .g-arrow{outline-color:rgba(0,0,0,.35)}
-html:not(.dark) .quickfog-outer:hover,html:not(.dark) .feature-card:hover,html:not(.dark) .v30-hero:hover,html:not(.dark) .img-frame:hover,html:not(.dark) .video-frame:hover,html:not(.dark) .g-frame:hover,html:not(.dark) .faq-btn:hover,html:not(.dark) .version-badge:hover,html:not(.dark) .theme-toggle:hover,html:not(.dark) .g-arrow:hover:not(:disabled),html:not(.dark) .btn:hover,html:not(.dark) .btn-primary:hover{outline-color:transparent}
+html:not(.dark) .quickfog-outer,html:not(.dark) .feature-card,html:not(.dark) .img-frame,html:not(.dark) .video-frame,html:not(.dark) .v30-hero{outline-color:rgba(0,0,0,.35)}
+html:not(.dark) .btn,html:not(.dark) .btn-primary,html:not(.dark) .btn-ghost,html:not(.dark) .faq-btn,html:not(.dark) .version-badge,html:not(.dark) .theme-toggle{outline-color:rgba(0,0,0,.35)}
+html:not(.dark) .quickfog-outer:hover,html:not(.dark) .feature-card:hover,html:not(.dark) .v30-hero:hover,html:not(.dark) .img-frame:hover,html:not(.dark) .video-frame:hover,html:not(.dark) .faq-btn:hover,html:not(.dark) .version-badge:hover,html:not(.dark) .theme-toggle:hover,html:not(.dark) .btn:hover,html:not(.dark) .btn-primary:hover{outline-color:transparent}
 </style>
 </head>
 <body>
@@ -200,7 +169,7 @@ html:not(.dark) .quickfog-outer:hover,html:not(.dark) .feature-card:hover,html:n
     <div class="brand-group">
       <a class="brand" href="https://superhivemarket.com/products/decalify?ref=473" target="_blank" rel="noopener" aria-label="Decalify home">
         <span class="brand-mark" style="background:transparent;overflow:hidden;border-radius:10px;">
-          <img src="https://decalify.crd.co/assets/images/image04.png?v=f61830cb" alt="Decalify logo" style="width:36px;height:36px;object-fit:contain;display:block;" />
+          <img src="assets/images/image04.png?v=1" alt="Decalify logo" style="width:36px;height:36px;object-fit:contain;display:block;" />
         </span>
         <span>Decal<span style="color:var(--color-tertiary)">ify</span></span>
       </a>
@@ -229,65 +198,12 @@ html:not(.dark) .quickfog-outer:hover,html:not(.dark) .feature-card:hover,html:n
   <span class="seam-label">More from Mr3D</span>
   <canvas class="section-particles" data-pattern="drift" aria-hidden="true"></canvas>
   <div class="container">
-    <div class="gallery-head">
-      <div class="gallery-controls" style="margin-left:auto;">
-        <button class="g-arrow" id="gPrev" aria-label="Previous products" disabled>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
-        </button>
-        <button class="g-arrow" id="gNext" aria-label="Next products">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="quickfog-outer reveal">
-      <div class="gallery-viewport" id="gViewport">
-        <ul class="gallery-track" id="gTrack">
-          <li class="g-card">
-            <a class="g-thumb" href="https://superhivemarket.com/products/gobos-master?ref=473" target="_blank" rel="noopener">
-              <span class="g-frame">
-                <span class="g-ph gp-1" role="img" aria-label="Auto Facial MoCap Pro">
-                  <img src="https://mr3d.carrd.co/assets/images/image02.jpg?v=ec7e0a36" alt="Auto Facial MoCap Pro" style="width:100%;height:100%;object-fit:cover;display:block;" />
-                </span>
-                <span class="g-ph-tag hot">Featured</span>
-              </span>
-              <span class="g-caption"><span class="g-name">Auto Facial MoCap Pro</span><span class="g-cta">View &rarr;</span></span>
-            </a>
-          </li>
-          <li class="g-card">
-            <a class="g-thumb" href="https://superhivemarket.com/products/decalify?ref=473" target="_blank" rel="noopener">
-              <span class="g-frame">
-                <span class="g-ph gp-2" role="img" aria-label="True Dark Themes Pack">
-                  <img src="https://mr3d.carrd.co/assets/images/image07.jpg?v=52ab947c" alt="True Dark Themes Pack" style="width:100%;height:100%;object-fit:cover;display:block;" />
-                </span>
-              </span>
-              <span class="g-caption"><span class="g-name">True Dark Themes Pack</span><span class="g-cta">View &rarr;</span></span>
-            </a>
-          </li>
-          <li class="g-card">
-            <a class="g-thumb" href="https://superhivemarket.com/products/true-dark-blender-themes-pack?ref=473" target="_blank" rel="noopener">
-              <span class="g-frame">
-                <span class="g-ph gp-3" role="img" aria-label="Gobos Master">
-                  <img src="https://mr3d.carrd.co/assets/images/image02.jpg?v=52ab947c" alt="Gobos Master" style="width:100%;height:100%;object-fit:cover;display:block;" />
-                </span>
-              </span>
-              <span class="g-caption"><span class="g-name">Gobos Master</span><span class="g-cta">View &rarr;</span></span>
-            </a>
-          </li>
-          <li class="g-card">
-            <a class="g-thumb" href="https://superhivemarket.com/creators/mr3d?ref=473" target="_blank" rel="noopener">
-              <span class="g-frame">
-                <span class="g-ph gp-4" role="img" aria-label="Decalify">
-                  <img src="https://mr3d.carrd.co/assets/images/image08.gif?v=52ab947c" alt="Decalify" style="width:100%;height:100%;object-fit:cover;display:block;" />
-                </span>
-              </span>
-              <span class="g-caption"><span class="g-name">Decalify</span><span class="g-cta">View &rarr;</span></span>
-            </a>
-          </li>
-        </ul>
-      </div>
-      <div class="gallery-dots" id="gDots" role="tablist" aria-label="Gallery pages"></div>
-    </div>
+    <script>/* registered before the strip loads, so its first height message is never missed */
+    window.addEventListener("message", function (e) {
+      var d = e.data, f = document.getElementById("mr3dp");
+      if (f && d && d.type === "mr3d-products:height" && e.source === f.contentWindow && d.height > 0) f.style.height = Math.ceil(d.height) + "px";
+    });</script>
+    <iframe id="mr3dp" class="mr3dp" src="https://mr3dartist.github.io/mr3d-products/" title="More addons by Mr3D" scrolling="no" allowtransparency="true"></iframe>
   </div>
 </section>
 
@@ -336,14 +252,14 @@ html:not(.dark) .quickfog-outer:hover,html:not(.dark) .feature-card:hover,html:n
       <div class="v30-hero" style="margin-bottom:0;"><h3 style="font-family:'Sora',sans-serif;font-size:1.3rem;">Adding Decals is Easy</h3></div>
       <div class="split-col">
         <div class="text-body">You can Select <strong>Target Object</strong> if you want to apply decals only on one object or Select <strong>Collection</strong> if you want to apply decals on multiple objects!<br/> Placeing Decals is Easy too Just Click Add Decal and the <strong>Gizmo</strong> will do it's Job. Plus you can also see different actions you can perform In <strong>HUD</strong>!</div>
-        <div class="video-frame"><video class="player" src="https://decalify.crd.co/assets/videos/video05.mp4?v=f78a97e4" poster="https://decalify.crd.co/assets/videos/video05_poster.jpg?v=f78a97e4" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
+        <div class="video-frame"><video class="player" src="assets/videos/video05.mp4?v=1" poster="assets/videos/video05_poster.jpg?v=1" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
       </div>
     </div>
 
     <div class="quickfog-outer reveal">
       <div class="v30-hero" style="margin-bottom:0;"><h3 style="font-family:'Sora',sans-serif;font-size:1.3rem;">Re-Place Decals</h3></div>
       <div class="split-col video-left">
-        <div class="video-frame"><video class="player" src="https://decalify.crd.co/assets/videos/video06.mp4?v=f78a97e4" poster="https://decalify.crd.co/assets/videos/video06_poster.jpg?v=f78a97e4" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
+        <div class="video-frame"><video class="player" src="assets/videos/video06.mp4?v=1" poster="assets/videos/video06_poster.jpg?v=1" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
         <div class="text-body">If you don't like how you placed it and want to move the decal around.<br/> You can <strong>Select</strong> the Decal. and Click <strong>Re-Place Decal</strong><br/> The <strong>Gizmo</strong> will Appear and You will Also See Previous Location of the Decal you Are <strong>Re-placeing</strong></div>
       </div>
     </div>
@@ -352,14 +268,14 @@ html:not(.dark) .quickfog-outer:hover,html:not(.dark) .feature-card:hover,html:n
       <div class="v30-hero" style="margin-bottom:0;"><h3 style="font-family:'Sora',sans-serif;font-size:1.3rem;">Decal Placement Controls</h3></div>
       <div class="split-col">
         <div class="text-body">The <strong>Gizmo</strong> Has a lot of Nice Features, You can do Various things like Scaling, Rotating, Normal Offset, Removing Last Placed Decal If you don't want it there. And Resetting Scale and Rotation. Once you are Done Placing Decals. You can <strong>Right Click</strong> or Press <strong>ESC</strong> that will finish the Operation!</div>
-        <div class="video-frame"><video class="player" src="https://decalify.crd.co/assets/videos/video07.mp4?v=f78a97e4" poster="https://decalify.crd.co/assets/videos/video07_poster.jpg?v=f78a97e4" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
+        <div class="video-frame"><video class="player" src="assets/videos/video07.mp4?v=1" poster="assets/videos/video07_poster.jpg?v=1" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
       </div>
     </div>
 
     <div class="quickfog-outer reveal">
       <div class="v30-hero" style="margin-bottom:0;"><h3 style="font-family:'Sora',sans-serif;font-size:1.3rem;">Use Existing Decals</h3></div>
       <div class="split-col video-left">
-        <div class="video-frame"><video class="player" src="https://decalify.crd.co/assets/videos/video08.mp4?v=f78a97e4" poster="https://decalify.crd.co/assets/videos/video08_poster.jpg?v=f78a97e4" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
+        <div class="video-frame"><video class="player" src="assets/videos/video08.mp4?v=1" poster="assets/videos/video08_poster.jpg?v=1" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
         <div class="text-body">When you add a decal <strong>Decalify</strong> will copy the decals from where they were added into the folder where your blend file is saved. in the exact folder name as your blend file. which you also load in the Use Existing Decals Gallery by Pressing Refresh Button and you can Select from There and Add them.</div>
       </div>
     </div>
@@ -368,7 +284,7 @@ html:not(.dark) .quickfog-outer:hover,html:not(.dark) .feature-card:hover,html:n
       <div class="v30-hero" style="margin-bottom:0;"><h3 style="font-family:'Sora',sans-serif;font-size:1.3rem;">Preferences</h3></div>
       <div class="split-col">
         <div class="text-body">In the <strong>Preferences</strong> Tab you can Find A lot of Customization Settings. You can add your Decals Library That you want to use. There are Icon Gallery Scale and Popup Controls, And Rest are Gizmo Settings. You can Play Around with. But the Default Settings Are the Best Fine Tuned By <strong>ME</strong></div>
-        <div class="video-frame"><video class="player" src="https://decalify.crd.co/assets/videos/video02.mp4?v=f78a97e4" poster="https://decalify.crd.co/assets/videos/video02_poster.jpg?v=f78a97e4" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
+        <div class="video-frame"><video class="player" src="assets/videos/video02.mp4?v=1" poster="assets/videos/video02_poster.jpg?v=1" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
       </div>
     </div>
   </div>
@@ -387,7 +303,7 @@ html:not(.dark) .quickfog-outer:hover,html:not(.dark) .feature-card:hover,html:n
     <div class="quickfog-outer reveal">
       <div class="v30-hero" style="margin-bottom:0;"><h3 style="font-family:'Sora',sans-serif;font-size:1.3rem;">For <strong>Flat Surfaces</strong></h3></div>
       <div class="split-col video-left">
-        <div class="video-frame"><video class="player" src="https://decalify.crd.co/assets/videos/video04.mp4?v=f78a97e4" poster="https://decalify.crd.co/assets/videos/video04_poster.jpg?v=f78a97e4" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
+        <div class="video-frame"><video class="player" src="assets/videos/video04.mp4?v=1" poster="assets/videos/video04_poster.jpg?v=1" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
         <div class="text-body">Flat Surface Mode Is for Models that have <strong>Clean and Flat Topology</strong><br/> It Takes Normals from the Mesh Face Which then Align the Decals Normals to match the Face Normals. So if you have <strong>Rough</strong> and <strong>Dense</strong> Topology This Mode Won't Work!</div>
       </div>
     </div>
@@ -396,14 +312,14 @@ html:not(.dark) .quickfog-outer:hover,html:not(.dark) .feature-card:hover,html:n
       <div class="v30-hero" style="margin-bottom:0;"><h3 style="font-family:'Sora',sans-serif;font-size:1.3rem;">For <strong>Rough Surfaces</strong></h3></div>
       <div class="split-col">
         <div class="text-body small">Rough Surface Mode is Made for Models that have <strong>Rough and Uneven Topology</strong><br/> This Mode Takes Normals from All The Mesh Faces below the Gizmo Preview Then Averages out the Normals Which then Align the Decal Plane Nicely Flat to the Rough Surface. <mark>HOWEVER IT IS IN</mark> <strong>EXPERIMENTAL</strong> <mark>Because IT Rotates Your Decal If you move from One Side to another</mark></div>
-        <div class="video-frame"><video class="player" src="https://decalify.crd.co/assets/videos/video01.mp4?v=f78a97e4" poster="https://decalify.crd.co/assets/videos/video01_poster.jpg?v=f78a97e4" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
+        <div class="video-frame"><video class="player" src="assets/videos/video01.mp4?v=1" poster="assets/videos/video01_poster.jpg?v=1" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
       </div>
     </div>
 
     <div class="quickfog-outer reveal">
       <div class="v30-hero" style="margin-bottom:0;"><h3 style="font-family:'Sora',sans-serif;font-size:1.3rem;">With <strong>FLAT Surface</strong> Mode on <strong>Rough Surface</strong></h3></div>
       <div class="split-col video-left">
-        <div class="video-frame"><video class="player" src="https://decalify.crd.co/assets/videos/video03.mp4?v=f78a97e4" poster="https://decalify.crd.co/assets/videos/video03_poster.jpg?v=f78a97e4" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
+        <div class="video-frame"><video class="player" src="assets/videos/video03.mp4?v=1" poster="assets/videos/video03_poster.jpg?v=1" preload="auto" playsinline webkit-playsinline autoplay muted loop></video></div>
         <div class="text-body">As you can see I'm Using <strong>Flat Surface</strong> Mode on <strong>Rough Surface</strong> and it's <strong>Glitching Out</strong>. Because Where there is Face below The mouse it's Appling The Normals of that Face to the Decal</div>
       </div>
     </div>
@@ -419,7 +335,7 @@ html:not(.dark) .quickfog-outer:hover,html:not(.dark) .feature-card:hover,html:n
     <div class="quickfog-outer reveal">
       <div class="v30-hero" style="margin-bottom:0;">
         <a href="https://superhivemarket.com/products/gobos-master?ref=473" target="_blank" rel="noopener">
-          <img src="https://decalify.crd.co/assets/images/image03.jpg?v=f78a97e4" alt="Gobos Master V3" style="width:100%;border-radius:14px;" />
+          <img src="assets/images/image03.jpg?v=1" alt="Gobos Master V3" style="width:100%;border-radius:14px;" />
         </a>
         <div style="padding:.8rem 0 0;">
           <hr class="divider" />
@@ -470,49 +386,6 @@ html:not(.dark) .quickfog-outer:hover,html:not(.dark) .feature-card:hover,html:n
     }
     window.addEventListener('mousemove', function (e) { tX = e.clientX; tY = e.clientY; if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   }
-})();
-</script>
-<script>
-/* Gallery carousel */
-(function () {
-  'use strict';
-  var viewport = document.getElementById('gViewport');
-  if (!viewport) return;
-  var track = document.getElementById('gTrack');
-  var prev = document.getElementById('gPrev');
-  var next = document.getElementById('gNext');
-  var dots = document.getElementById('gDots');
-  var cards = track ? track.children : [];
-  function visible() { var w = viewport.clientWidth; if (w <= 420) return 1; if (w <= 640) return 2; return 4; }
-  function maxIdx() { return Math.max(0, cards.length - visible()); }
-  function posArr() { var a = []; Array.prototype.forEach.call(cards, function (c) { a.push(c.offsetLeft); }); return a; }
-  function cur() { var s = viewport.scrollLeft, a = posArr(), b = 0; for (var i = 0; i < a.length; i++) if (Math.abs(a[i] - s) < Math.abs(a[b] - s)) b = i; return b; }
-  function go(i) { i = Math.max(0, Math.min(maxIdx(), i)); viewport.scrollTo({ left: (posArr()[i] || 0), behavior: 'smooth' }); }
-  prev.addEventListener('click', function () { go(cur() - 1); });
-  next.addEventListener('click', function () { go(cur() + 1); });
-  function renderDots() {
-    dots.innerHTML = '';
-    for (var i = 0; i <= maxIdx(); i++) (function (idx) {
-      var b = document.createElement('button');
-      b.className = 'g-dot' + (idx === 0 ? ' active' : '');
-      b.setAttribute('aria-label', 'Gallery page ' + (idx + 1));
-      b.addEventListener('click', function () { go(idx); });
-      dots.appendChild(b);
-    })(i);
-  }
-  function update() {
-    var c = cur(), ds = dots.children;
-    for (var i = 0; i < ds.length; i++) ds[i].classList.toggle('active', i === c);
-    prev.disabled = c <= 0;
-    next.disabled = c >= maxIdx();
-    var ov = viewport.scrollWidth > viewport.clientWidth + 1;
-    prev.style.display = ov ? '' : 'none';
-    next.style.display = ov ? '' : 'none';
-    dots.style.display = ov ? '' : 'none';
-  }
-  viewport.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', function () { renderDots(); update(); });
-  renderDots(); update();
 })();
 </script>
 <script>
