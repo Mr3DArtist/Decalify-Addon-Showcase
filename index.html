@@ -239,10 +239,11 @@ html.go .spray img{animation:in 1.1s var(--ease) both}@keyframes in{from{opacity
      A click opens YouTube in a new tab and the store page again through its own link. ---------- */
   (function () {
     var box = $("#ytv"), a = $("#ytvLink"), btn = $(".ytv-btn"), cv = $("#ytvCv"), g = cv.getContext("2d"), pic = null;
+    if (!framed || (a.getAttribute("data-ref") || "").indexOf("ref=") < 0) a.removeAttribute("data-ref");   // plain links, or no store page around us (there the store address would cancel the new tab): only the video opens, and the store links do not rest
     a.addEventListener("click", function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       /* The browser opens the link's new tab by itself. No window.open() and no timer here: then the new tab stays blank or the store never opens, about one time in five. */
-      var to = a.getAttribute("data-ref"); if (!to || to.indexOf("ref=") < 0) return;   // links are resting, or plain links: only the video opens
+      var to = a.getAttribute("data-ref"); if (!to) return;   // links are resting, or plain links: only the video opens
       try { window.top.location.href = to; } catch (err) {}
     });
 
@@ -305,7 +306,7 @@ html.go .spray img{animation:in 1.1s var(--ease) both}@keyframes in{from{opacity
       if (!fr || e.source !== fr.contentWindow || e.origin !== HOST) return; var d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (z) { return; }
       heard = true; var s = d && d.event === "onStateChange" ? d.info : d && d.info && d.info.playerState;
       if (s === 1) { if (!on) cmd("pauseVideo"); if (!ct) { mute(); ct = setTimeout(function () { mute(); box.classList.add("playing"); }, 4000); } }   // by then YouTube's own title bar is gone
-      /* only the first 23 seconds, decals all the way. YouTube shows its bars for 3 seconds after a jump, so the cover comes back while it rewinds */
+      /* only the first 23 seconds, nearly all decals. YouTube shows its bars for 3 seconds after a jump, so the cover comes back while it rewinds */
       var now = d && d.info && d.info.currentTime; if (now > 22.9 && !hop) { hop = 1; box.classList.remove("playing"); setTimeout(function () { cmd("seekTo", [0, true]); }, 750); setTimeout(function () { hop = 0; if (on) box.classList.add("playing"); else ct = 0; }, 4400); }
       if (d && d.event === "onError") { clearTimeout(ct); ct = 1; box.classList.remove("playing"); }
     });
