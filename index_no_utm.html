@@ -59,8 +59,15 @@ h1{font-size:clamp(33px,6.2vw,58px);font-weight:750;max-width:15em;margin:-6px a
 .live:hover{rotate:0deg;scale:1.05}.live:active{scale:.97}
 .lv{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:10px;background:#141a05;color:#fff;font-size:13px;letter-spacing:.09em}.lv i{width:9px;height:9px;border-radius:50%;background:#ff4058}
 .note{text-align:center;color:var(--mut);font-size:15px;margin-top:16px!important}
-.film{position:relative;display:block;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line2),0 50px 90px -46px #000}.film img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .5s var(--ease)}.film:hover img{scale:1.025}.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.pl{position:absolute;inset:0;margin:auto;width:92px;height:92px;display:grid;place-items:center;border-radius:26px;background:var(--lime);border:4px solid #fff;box-shadow:0 20px 40px -10px #000;transition:scale .25s var(--ease)}.film:hover .pl{scale:1.1}.pl svg{width:46px;height:46px;fill:#121a00}
+.film{position:relative;isolation:isolate;contain:layout paint;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line2),0 50px 90px -46px #000,0 0 120px -50px rgba(168,226,28,.5)}
+.ytv-fr,.ytv-fr iframe,.ytv-cover,.ytv-over,.ytv-cv{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.ytv-fr{pointer-events:none}.ytv-cover{object-fit:cover;transition:opacity .7s}.film.playing .ytv-cover{opacity:0}
+/* the cursor over the video is the placement gizmo, drawn in the canvas */
+.ytv-over{border-radius:inherit;overflow:hidden;-webkit-tap-highlight-color:transparent}.ytv-over *{pointer-events:none}.film.hot .ytv-over{cursor:none}.film.hot.near .ytv-over{cursor:pointer}.ytv-over:focus-visible{outline:3px solid var(--lime);outline-offset:-5px}
+.ytv-btn{position:absolute;left:50%;bottom:6%;display:inline-flex;align-items:center;gap:12px;height:64px;padding:0 13px 0 9px;border-radius:18px;background:var(--lime);color:#121a00;font-weight:800;font-size:19px;letter-spacing:-.015em;white-space:nowrap;border:4px solid #fff;box-shadow:0 22px 40px -12px #000;transform:translate(calc(-50% + var(--bx,0px)),var(--by,0px)) rotate(var(--br,-2deg)) scale(var(--bs,1));transition:transform .28s var(--ease)}
+.film.near .ytv-btn{--br:0deg;--bs:1.07}.film.down .ytv-btn{--bs:.95}
+.ytv-play{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:#141a05}.ytv-play svg{width:25px;height:25px;fill:var(--lime)}
+.ytv-len{padding:6px 9px;border-radius:9px;background:rgba(18,26,0,.16);font-size:14px;line-height:1.1;letter-spacing:0;font-variant-numeric:tabular-nums}
 .clips{display:grid;gap:54px}
 .clip .txt{max-width:44em;margin-bottom:20px}.clip h3{font-size:clamp(22px,3.3vw,29px);font-weight:700}.clip p{color:var(--mut);margin-top:9px}.clip p b,.know a{color:var(--ink);font-weight:600}
 .vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#17191c;box-shadow:0 0 0 1px var(--line2),0 36px 70px -40px #000}.vid video{width:100%;height:100%;display:block;object-fit:cover}
@@ -73,7 +80,7 @@ kbd{font:600 13px/1 Inter,sans-serif;color:var(--ink);padding:7px 9px;border-rad
 .more{padding-bottom:70px}.promo{display:block;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line2)}.promo img{display:block;width:100%;height:auto;transition:scale .5s var(--ease)}.promo:hover img{scale:1.02}.promo-t{text-align:center;padding-top:28px}.promo-t h2{font-size:clamp(24px,3.8vw,34px);font-weight:750;margin-bottom:22px}
 html.go .spray img{animation:in 1.1s var(--ease) both}@keyframes in{from{opacity:0;transform:scale(1.08)}}
 @media (max-width:700px){.ver em{display:none}.keys{grid-template-columns:1fr}}
-@media (max-width:600px){body{font-size:16.5px}.spray{margin:0 -14px;aspect-ratio:1.5}.top{flex-wrap:wrap;padding:8px;gap:7px;position:static}.brand{width:100%;padding-left:6px}.ver,.faq{flex:1;justify-content:center;white-space:nowrap}.buy.sm{flex:1 1 100%}.hero,.sec{padding-left:14px;padding-right:14px}.sec{padding-top:62px}.quick a{padding:9px 11px}.grid{grid-template-columns:1fr;gap:26px}.know div{grid-template-columns:1fr}.play{height:540px}.live{font-size:16.5px;height:58px;padding-right:20px}.ctas .buy,.ctas .ghost{flex:1 1 100%}.pl{width:72px;height:72px;border-radius:21px}.big{opacity:1}#mr3dp{height:157px}}
+@media (max-width:600px){body{font-size:16.5px}.spray{margin:0 -14px;aspect-ratio:1.5}.top{flex-wrap:wrap;padding:8px;gap:7px;position:static}.brand{width:100%;padding-left:6px}.ver,.faq{flex:1;justify-content:center;white-space:nowrap}.buy.sm{flex:1 1 100%}.hero,.sec{padding-left:14px;padding-right:14px}.sec{padding-top:62px}.quick a{padding:9px 11px}.grid{grid-template-columns:1fr;gap:26px}.know div{grid-template-columns:1fr}.play{height:540px}.live{font-size:16.5px;height:58px;padding-right:20px}.ctas .buy,.ctas .ghost{flex:1 1 100%}.film{border-radius:16px}.ytv-btn{height:42px;gap:7px;padding:0 7px 0 5px;font-size:13.5px;border-width:3px;border-radius:14px;bottom:5%}.ytv-play{width:27px;height:27px;border-radius:8px}.ytv-play svg{width:18px;height:18px}.ytv-len{font-size:12px;padding:5px 7px}.big{opacity:1}#mr3dp{height:157px}}
 @media (hover:none){.big{opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -123,7 +130,14 @@ html.go .spray img{animation:in 1.1s var(--ease) both}@keyframes in{from{opacity
 
 <section class="sec" id="video">
   <div class="head"><span class="tag cyan">Video</span><h2>RayCast decals made easy</h2></div>
-  <a class="film" id="film" href="https://www.youtube.com/watch?v=vMw_eGXmQdU" target="_blank" rel="noopener" aria-label="Play the Decalify video"><img src="media/video.webp?v=299b18d4" alt="RayCast decals made easy with the Decalify addon" width="1280" height="720" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></span></a>
+  <div class="film" id="ytv" data-id="vMw_eGXmQdU">
+    <div class="ytv-fr" id="ytvFr" aria-hidden="true"></div>
+    <img class="ytv-cover" src="media/video.webp?v=299b18d4" alt="RayCast decals made easy with the Decalify addon" width="1280" height="720" loading="lazy">
+    <a class="ytv-over" id="ytvLink" href="https://www.youtube.com/watch?v=vMw_eGXmQdU" target="_blank" rel="noopener" data-ref="https://superhivemarket.com/products/decalify" aria-label="Watch the Decalify video on YouTube, opens in a new tab">
+      <canvas class="ytv-cv" id="ytvCv" data-pic="media/stickers.webp?v=85d2c107" aria-hidden="true"></canvas>
+      <span class="ytv-btn" aria-hidden="true"><span class="ytv-play"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></span>Watch on YouTube<span class="ytv-len">7:40</span></span>
+    </a>
+  </div>
 </section>
 
 <section class="sec" id="features">
@@ -221,10 +235,96 @@ html.go .spray img{animation:in 1.1s var(--ease) both}@keyframes in{from{opacity
   gate.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; var r = gate.getBoundingClientRect(); gate.style.setProperty("--x", (e.clientX - r.left) + "px"); gate.style.setProperty("--y", (e.clientY - r.top) + "px"); gate.classList.add("peek"); });
   gate.addEventListener("pointerleave", function () { gate.classList.remove("peek"); });
 
-  /* ---------- the YouTube player comes with the first click ---------- */
-  var film = $("#film"); film.addEventListener("click", function (e) {
-    /* the store frame allows neither autoplay nor full screen: there the link opens YouTube in a new tab */ if (framed || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); var box = document.createElement("div"), f = document.createElement("iframe"); box.className = "film"; f.title = "Decalify video"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.src = "https://www.youtube.com/embed/vMw_eGXmQdU?autoplay=1"; box.append(f); film.replaceWith(box);
-  });
+  /* ---------- the YouTube video: the real player runs without sound under an overlay you can place decals on.
+     A click opens YouTube in a new tab and the store page again through its own link. ---------- */
+  (function () {
+    var box = $("#ytv"), a = $("#ytvLink"), btn = $(".ytv-btn"), cv = $("#ytvCv"), g = cv.getContext("2d"), pic = null;
+    a.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      /* The browser opens the link's new tab by itself. No window.open() and no timer here: then the new tab stays blank or the store never opens, about one time in five. */
+      var to = a.getAttribute("data-ref"); if (!to || to.indexOf("ref=") < 0) return;   // links are resting, or plain links: only the video opens
+      try { window.top.location.href = to; } catch (err) {}
+    });
+
+    /* stickers: [cell in the picture, size, x, y, turn], all measured in widths and heights of the video */
+    var REST = [[5, .34, .925, .075, .62], [1, .2, .065, .9, -.2], [3, .25, .95, .83, .13]], NEXT = [0, 2, 1, 4, 3, 5], SIZE = [.3, .22, .22, .25, .22, .32], BOX = [[.87, .66], [.87, .6], [.87, .6], [.62, .87], [.66, .7], [.83, .14]], INK = ["#a8e21c", "#ff3d86", "#2cc8e6", "#ffb81f"], LIFE = 2600, SLAP = 190, PEEL = 420;
+    var W = 0, H = 0, D = 1, raf = 0, was = 0, put = [], drops = [], n = 0, mx = 0, my = 0, x = 0, y = 0, far = 0, over = false, near = false, self = 0, done = 0, seen = false, hot = 0, ghost = 0, lx = 0, ly = 0;
+    var ease = function (u) { return 1 - Math.pow(1 - u, 3); };
+    /* an invisible bumpy surface: every decal leans with the spot it lies on, like on a real wall */
+    function lean(px, py) { var u = px / W * 9, v = py / W * 9; return [Math.sin(u * 1.3 + v * .7) * .17, Math.cos(v * 1.5 - u * .6) * .15, Math.sin(u * .9 - v * 1.1) * .2]; }
+    function at(px, py, turn, l, k) { g.setTransform(D, 0, 0, D, px * D, py * D); g.rotate(turn); g.transform((1 - Math.abs(l[0]) * .5) * k, l[1] * .5 * k, l[0] * .5 * k, (1 - Math.abs(l[1]) * .5) * k, 0, 0); }
+    function stick(c, w) { if (pic) g.drawImage(pic, c % 3 * 384, (c / 3 | 0) * 384, 384, 384, -w / 2, -w / 2, w, w); }
+    function place(px, py, t) {
+      var c = NEXT[n % NEXT.length], l = lean(px, py); put.push({ c: c, x: px, y: py, r: l[2], l: l, t: t }); n++; if (put.length > 7) put[0].t = Math.min(put[0].t, t - LIFE); lx = px; ly = py; ghost = 0;
+      for (var i = 0; i < 16; i++) { var w = i / 16 * 6.283 + Math.random() * .5, v = W * (.13 + Math.random() * .17); drops.push({ x: px, y: py, a: w, v: v, s: W * (.003 + Math.random() * .008), c: INK[(i + n) % 4], t: t }); }
+    }
+    function draw(t) {
+      if (!W) return; var i, p, u, k, w; g.setTransform(D, 0, 0, D, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H);
+      k = g.createLinearGradient(0, 0, 0, H); k.addColorStop(0, "rgba(8,11,6," + (.06 + .3 * hot) + ")"); k.addColorStop(.55, "rgba(8,11,6," + (.06 + .34 * hot) + ")"); k.addColorStop(1, "rgba(6,9,3," + (.68 + .12 * hot) + ")"); g.fillStyle = k; g.fillRect(0, 0, W, H);
+      if (hot > .01) { w = W * .24; k = g.createRadialGradient(x, y, 0, x, y, w); k.addColorStop(0, "rgba(0,0,0," + .9 * hot + ")"); k.addColorStop(.45, "rgba(0,0,0," + .7 * hot + ")"); k.addColorStop(1, "rgba(0,0,0,0)"); g.globalCompositeOperation = "destination-out"; g.fillStyle = k; g.fillRect(x - w, y - w, w * 2, w * 2); g.globalCompositeOperation = "source-over"; }
+      REST.forEach(function (r, j) { var d = .5 + j * .3, ox = hot * (.5 - x / W) * 46 * d, oy = hot * (.5 - y / H) * 30 * d; at(r[2] * W + ox, r[3] * H + oy, r[4] - hot * (x / W - .5) * .16, [0, 0], 1 + hot * .07); stick(r[0], r[1] * W); });
+      for (i = 0; i < drops.length; i++) { p = drops[i]; u = Math.min(1, (t - p.t) / 560); w = ease(u); g.setTransform(D, 0, 0, D, 0, 0); g.globalAlpha = 1 - u * u; g.fillStyle = p.c; g.beginPath(); g.ellipse(p.x + Math.cos(p.a) * p.v * w, p.y + Math.sin(p.a) * p.v * w * .8 + u * u * W * .03, p.s * (1.9 - w), p.s * (1 - .3 * w), p.a, 0, 6.3); g.fill(); }
+      for (i = 0; i < put.length; i++) { p = put[i]; w = t - p.t; u = Math.max(0, Math.min(1, w / SLAP)); k = 1.5 - .5 * ease(u); var o = .35 + .65 * u, fall = Math.max(0, Math.min(1, (w - LIFE) / PEEL)); g.globalAlpha = o * (1 - fall); at(p.x, p.y + fall * fall * W * .07, p.r + fall * .35, p.l, k * (1 - .12 * fall)); stick(p.c, SIZE[p.c] * W); }
+      /* the gizmo with the decal that comes next */
+      if (ghost > .01) { var c = NEXT[n % NEXT.length], l = lean(x, y), z = SIZE[c] * W, bw = BOX[c][0] * z / 2 + 7, bh = BOX[c][1] * z / 2 + 7, e = Math.min(14, W * .02); at(x, y, l[2], l, 1); g.globalAlpha = .6 * ghost; stick(c, z); g.globalAlpha = ghost;
+        g.lineWidth = 1.5; g.strokeStyle = "#a8e21c"; g.setLineDash([6, 5]); g.strokeRect(-bw, -bh, bw * 2, bh * 2); g.setLineDash([]); g.lineWidth = 3.5; g.beginPath();
+        [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (q) { g.moveTo(q[0] * bw, q[1] * (bh - e)); g.lineTo(q[0] * bw, q[1] * bh); g.lineTo(q[0] * (bw - e), q[1] * bh); }); g.stroke(); g.lineWidth = 2; g.strokeStyle = "#fff"; g.beginPath(); g.moveTo(-7, 0); g.lineTo(7, 0); g.moveTo(0, -7); g.lineTo(0, 7); g.stroke(); }
+      g.globalAlpha = 1;
+    }
+    function step(t) {
+      raf = 0; if (document.hidden) { put = []; drops = []; return; } var f = Math.min(3, (t - (was || t - 16)) / 16.7); was = t;
+      if (self) {                                       // the first time it is on screen it places three decals by itself
+        var u = Math.min(1, (t - self) / 2300), s = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; x = W * (.16 + .66 * s); y = H * (.4 - .13 * Math.sin(s * 6.28));
+        if (done < 3 && s > [.16, .52, .93][done]) { done++; place(x, y, t); } if (u >= 1 || over) self = 0;
+      } else if (over) { u = 1 - Math.pow(.62, f); x += (mx - x) * u; y += (my - y) * u; if (!near && ghost > .8 && Math.hypot(x - lx, y - ly) > W * .19 && y < H * .78) place(x, y, t); }
+      var on = over || self, aim = (self || over && !near) ? 1 : 0; hot += ((on ? 1 : 0) - hot) * (1 - Math.pow(.86, f)); ghost += (aim - ghost) * (1 - Math.pow(.84, f)); if (Math.abs((on ? 1 : 0) - hot) < .004) hot = on ? 1 : 0; if (Math.abs(aim - ghost) < .004) ghost = aim;
+      put = put.filter(function (p) { return t - p.t < LIFE + PEEL; }); drops = drops.filter(function (p) { return t - p.t < 560; }); draw(t);
+      if (self || put.length || drops.length || hot !== (on ? 1 : 0) || ghost !== aim || over && Math.abs(mx - x) + Math.abs(my - y) > .3) raf = requestAnimationFrame(step); else was = 0;
+    }
+    function go() { if (!raf && !calm) raf = requestAnimationFrame(step); }
+    function size() { W = box.clientWidth; H = box.clientHeight; D = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(W * D); cv.height = Math.round(H * D); draw(performance.now()); }
+    function move(e) {
+      var r = box.getBoundingClientRect(), bx = r.left + btn.offsetLeft, by = r.top + btn.offsetTop + btn.offsetHeight / 2, dx = e.clientX - bx, dy = e.clientY - by; mx = e.clientX - r.left; my = e.clientY - r.top;   // offsetLeft is the middle: the button is centred by its transform
+      near = Math.abs(dx) < btn.offsetWidth / 2 + 30 && Math.abs(dy) < btn.offsetHeight / 2 + 26; box.classList.toggle("near", near);
+      box.style.setProperty("--bx", (near ? dx * .14 : (mx / W - .5) * 12).toFixed(1) + "px"); box.style.setProperty("--by", (near ? dy * .2 : (my / H - .5) * 8).toFixed(1) + "px"); go();
+    }
+    if (!calm) {
+      a.addEventListener("pointerenter", function (e) { if (e.pointerType === "touch") return; over = true; self = 0; move(e); x = lx = mx; y = ly = my; box.classList.add("hot"); });
+      a.addEventListener("pointermove", function (e) { if (over) move(e); }, { passive: true });
+      a.addEventListener("pointerleave", function () { if (!over) return; over = near = false; box.classList.remove("hot", "near", "down"); box.style.removeProperty("--bx"); box.style.removeProperty("--by"); go(); });
+      a.addEventListener("pointerdown", function (e) { box.classList.add("down"); if (over && !near) { x = mx; y = my; place(x, y, performance.now()); go(); } });
+      ["pointerup", "pointercancel"].forEach(function (k) { a.addEventListener(k, function () { box.classList.remove("down"); }); });
+    }
+    size(); if (window.ResizeObserver) new ResizeObserver(function () { if (box.clientWidth !== W || box.clientHeight !== H) size(); }).observe(box);
+
+    /* ---- the player, about 1 MB: only after the page has loaded and when the video stays on screen for a moment. The cover goes when YouTube says that it plays */
+    var HOST = "https://www.youtube.com", id = box.dataset.id, fr = null, on = false, wt = 0, ct = 0, heard = false, hop = 0;
+    function say(o) { if (fr && fr.contentWindow) fr.contentWindow.postMessage(JSON.stringify(o), heard ? HOST : "*"); }
+    function cmd(f, args) { say({ event: "command", func: f, args: args || [] }); }
+    addEventListener("message", function (e) {
+      if (!fr || e.source !== fr.contentWindow || e.origin !== HOST) return; var d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (z) { return; }
+      heard = true; var s = d && d.event === "onStateChange" ? d.info : d && d.info && d.info.playerState;
+      if (s === 1) { if (!on) cmd("pauseVideo"); if (!ct) { mute(); ct = setTimeout(function () { mute(); box.classList.add("playing"); }, 4000); } }   // by then YouTube's own title bar is gone
+      /* only the first 23 seconds, decals all the way. YouTube shows its bars for 3 seconds after a jump, so the cover comes back while it rewinds */
+      var now = d && d.info && d.info.currentTime; if (now > 22.9 && !hop) { hop = 1; box.classList.remove("playing"); setTimeout(function () { cmd("seekTo", [0, true]); }, 750); setTimeout(function () { hop = 0; if (on) box.classList.add("playing"); else ct = 0; }, 4400); }
+      if (d && d.event === "onError") { clearTimeout(ct); ct = 1; box.classList.remove("playing"); }
+    });
+    function mute() { cmd("unloadModule", ["captions"]); cmd("setOption", ["captions", "track", {}]); }   // a silent video switches the automatic captions on, they would lie behind the button
+    function hello(k) { if (heard || k > 80) return; say({ event: "listening", id: "ytv", channel: "widget" }); cmd("addEventListener", ["onStateChange"]); cmd("addEventListener", ["onError"]); if (!on) cmd("pauseVideo"); setTimeout(function () { hello(k + 1); }, 500); }
+    function load() {
+      fr = document.createElement("iframe"); fr.title = "Decalify video"; fr.tabIndex = -1; fr.allow = "autoplay; encrypted-media"; fr.referrerPolicy = "strict-origin-when-cross-origin";
+      fr.src = HOST + "/embed/" + id + "?autoplay=1&mute=1&controls=0&loop=1&playlist=" + id + "&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&origin=" + encodeURIComponent(location.origin); $("#ytvFr").append(fr); setTimeout(function () { hello(0); }, 500);
+    }
+    function begin() {
+      if (!("IntersectionObserver" in window)) return;
+      new IntersectionObserver(function (es, o) { if (!es[es.length - 1].isIntersecting) return; o.disconnect(); var i = new Image(); i.onload = function () { pic = i; draw(performance.now()); first(); }; i.src = cv.dataset.pic; }, { rootMargin: "300px" }).observe(box);
+      var half = false, first = function () { if (!half || !pic || seen || calm || over) return; seen = true; self = performance.now(); go(); };
+      new IntersectionObserver(function (es) { half = es[es.length - 1].isIntersecting; first(); }, { threshold: .55 }).observe(box);
+      if (!calm) new IntersectionObserver(function (es) { on = es[es.length - 1].isIntersecting; clearTimeout(wt); if (fr) cmd(on ? "playVideo" : "pauseVideo"); else if (on) wt = setTimeout(load, 900); }, { threshold: .15 }).observe(box);
+    }
+    if (document.readyState === "complete") begin(); else addEventListener("load", function () { setTimeout(begin, 0); });
+    box._ov = { idle: function () { return !raf; }, state: function () { return { heard: heard, on: on, put: put.length, seen: seen, ghost: ghost }; } };
+  })();
 
   /* ---------- clips: only the one that is seen best plays, the others are not even loaded ---------- */
   var vids = all(".vid video"), seen = new Map(), cur = null;
